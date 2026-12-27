@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The txbt4 siding, or any sidestr chain from a chain document (SPEC 10, 11).
-//   siding new --name <name> --prefix <hrp> [--parent txbt4|xbt|tbtc4|btc] [--comment ...] [--rules assets,pool] [--interval 600] [--port N] [--out FILE]
+//   siding new --name <name> --prefix <hrp> [--parent txbt4|xbt|tbtc4|tbtc5|btc] [--comment ...] [--rules assets,pool] [--interval 600] [--port N] [--out FILE]
 //   siding new ... --signers pk1,pk2,pk3 --threshold 2 --key-files f1,f2   a level 2 chain: the challenge is derived, the genesis sealed by k keys
 //   siding produce ... on a level 2 chain, --key-file is one signer's key; blocks come from the round (kinds 23510/23511/23514) [--propose-after 30]
 //   siding peg-wallet --chain C --key-file F --name W --parent-rpc URL --parent-cookie FILE   this signer's node wallet for the k-of-n peg:
