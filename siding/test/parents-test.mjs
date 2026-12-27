@@ -6,6 +6,8 @@ t('xbt is BLAKE2b mainnet', resolveParent('xbt').network === 'btc:mainnet-blake2
 t('a fork shares its origin genesis', PARENTS.xbt.genesis === PARENTS.btc.genesis && PARENTS.txbt4.genesis === PARENTS.tbtc4.genesis);
 t('fork blocks carry height and hash', PARENTS.txbt4.fork.height === 150308 && /^[0-9a-f]{64}$/.test(PARENTS.txbt4.fork.hash) && PARENTS.xbt.fork.height === 961640);
 t('header family follows the parent', isBlake2b('txbt4') && isBlake2b('xbt') && !isBlake2b('btc') && !isBlake2b('tbtc4'));
+t('tbtc5 is Bitcoin testnet5, by alias and by long id', resolveParent('tbtc5').network === 'btc:testnet5' && resolveParent('btc:testnet5').alias === 'tbtc5');
+t('tbtc5 has its own genesis, the stock header family and test-network encodings', PARENTS.tbtc5.genesis === '00000000000008c1637e7d3252dc1c333d4546fd6fff6a474b200d674a91d497' && PARENTS.tbtc5.genesis !== PARENTS.tbtc4.genesis && !isBlake2b('tbtc5') && !resolveParent('tbtc5').mainnet && !PARENTS.tbtc5.fork);
 t('xbt4 is not an alias', parentAlias('xbt4') === null);
 t('reserved parents refuse', /reserved/.test((() => { try { resolveParent('ltc'); } catch (e) { return e.message; } })()));
 t('unknown parents refuse and list the table', /unknown parent "doge".*txbt4/.test((() => { try { resolveParent('doge'); } catch (e) { return e.message; } })()));

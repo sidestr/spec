@@ -23,8 +23,8 @@ t('a scriptSig that starts with something other than a push is refused', throws(
 t('a negative height push is refused', throws(() => coinbaseHeight(cb([0x01, 0x80])), /negative/) && throws(() => coinbaseHeight(cb([0x04, 0x00, 0x00, 0x00, 0x80])), /negative/) && coinbaseHeight(cb([0x03, 0xff, 0xff, 0x7f])) === 8388607);
 t('a non-minimal height push is refused', throws(() => coinbaseHeight(cb([0x02, 0x05, 0x00])), /not minimal/) && coinbaseHeight(cb([0x02, 0x80, 0x00])) === 128);
 
-// two throwaway chains, one per parent family: open, produce, inspect the header, replay
-for (const [alias, family] of [['txbt4', 'blake2b'], ['tbtc4', 'stock']]) {
+// throwaway chains, one per parent family and one beside testnet5: open, produce, inspect the header, replay
+for (const [alias, family] of [['txbt4', 'blake2b'], ['tbtc4', 'stock'], ['tbtc5', 'stock']]) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), `siding-hdr-${alias}-`));
   const engine0 = await loadEngine({ ...base, parent: alias }); const signer = makeSigner(engine0); const key = signer.randomKey(), pub = signer.pubkeyOf(key); const me = '5120' + pub;
   const chain = { ...base, id: `sidestr:hdr-${alias}`, name: `hdr-${alias}`, parent: alias, challenge: me, signer: pub, pegs: [{ txid: 'b'.repeat(64), vout: 0, amount: 1e9, script: me }] }; delete chain.genesisHash;

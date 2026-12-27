@@ -116,11 +116,12 @@ aliases so that no running chain's document changes; new documents use the short
 | `tbtc4` | Bitcoin testnet4 | `00000000da84f2bafbbc53dee25a72ae507ff4914b867c565be350b0da8bf043` | — | stock, SHA256d |
 | `xbt` | BLAKE2b mainnet (Knots) | as `btc` | 961,640 `0000000000000050c1e5f69672f459293be14f46e5a494e7a8c8541396f18eeb` | v2, BLAKE2b, unified sighash |
 | `txbt4` | BLAKE2b testnet4 (Knots) | as `tbtc4` | 150,308 `000000000000b9d1b7e1bb0e77215ee92c6ef7ec8f4473e23908380649e779b6` | v2, BLAKE2b, unified sighash |
+| `tbtc5` | Bitcoin testnet5 (BIP 95) | `00000000000008c1637e7d3252dc1c333d4546fd6fff6a474b200d674a91d497` | — | stock, SHA256d |
 | `ltc` | Litecoin mainnet | reserved | — | stock, scrypt |
 | `vtc` | Vertcoin mainnet | reserved | — | stock, verthash |
 
 Old spellings: `btc:mainnet` = `btc`, `btc:testnet4` = `tbtc4`, `btc:mainnet-blake2b` = `xbt`,
-`btc:testnet4-blake2b` = `txbt4`. `ltc` and `vtc` are reserved until a validator carries their
+`btc:testnet4-blake2b` = `txbt4`, `btc:testnet5` = `tbtc5`. `ltc` and `vtc` are reserved until a validator carries their
 parameters; a document naming them is refused until then.
 
 ## 4. Blocks
